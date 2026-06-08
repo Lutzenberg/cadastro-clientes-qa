@@ -36,5 +36,20 @@ formulario.addEventListener("submit", function (event) {
         return;
     }
 
+    const listaClientes = document.getElementById("listaClientes");
+
+    const item = document.createElement("li");
+
+    item.textContent = `${nome} - ${email} - ${cpf} - ${telefone} - ${dataNascimento} `;
+
+    const botaoExcluir = document.createElement("button");
+    botaoExcluir.textContent = "Excluir";
+
+    botaoExcluir.addEventListener("click", function () {
+        item.remove();
+    });
+
+    item.appendChild(botaoExcluir);
+    listaClientes.appendChild(item);
     alert("Cliente cadastrado com sucesso!");
 });
